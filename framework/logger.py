@@ -36,5 +36,6 @@ def setup_logger(name: str = "mg_project", log_file: str = None) -> logging.Logg
 
     logger.addHandler(file_handler)
     logger.addHandler(stream_handler)
+    logging.getLogger("mg_autotest").setLevel(logging.WARNING)
     logger.info("Logger initialized. Log file: %s", log_path)
     return logger
