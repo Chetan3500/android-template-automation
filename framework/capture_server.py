@@ -77,18 +77,13 @@ def save_template(name: str, x: int, y: int, w: int, h: int, settings: dict, log
 
     cropped = img.crop((x, y, x + w, y + h))
     app_dir = PROJECT_ROOT / settings["paths"]["application_templates"]
-    base_dir = PROJECT_ROOT / settings["paths"]["templates"]
     app_dir.mkdir(parents=True, exist_ok=True)
-    base_dir.mkdir(parents=True, exist_ok=True)
-
     app_path = app_dir / safe_name
-    base_path = base_dir / safe_name
     cropped.save(app_path)
-    cropped.save(base_path)
 
-    msg = f"Template saved: {app_path} and {base_path} size={w}x{h}"
+    msg = f"Template saved: {app_path} size={w}x{h}"
     logger.info(msg)
-    return {"ok": True, "message": msg, "paths": [str(app_path), str(base_path)], "name": safe_name}
+    return {"ok": True, "message": msg, "paths": [str(app_path)], "name": safe_name}
 
 
 HTML_PAGE = r'''<!DOCTYPE html>
