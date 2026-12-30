@@ -1,0 +1,9 @@
+{
+  "name": "coordinate_click_demo.json",
+  "steps": [
+    { "type": "launch_app", "package": "com.android.settings", "wait_seconds": 2 },
+    { "type": "click_coord", "x": 540, "y": 400 },
+    { "type": "wait", "seconds": 1 },
+    { "type": "screenshot", "filename": "coordinate_click_demo_result.png" }
+  ]
+}

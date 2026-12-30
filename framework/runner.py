@@ -4,6 +4,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from framework import library_adapter as adapter
 from framework.executor import (
     PROJECT_ROOT,
     connect_device,
@@ -57,7 +58,7 @@ def write_report(report: dict, logger) -> Path:
     return md_path
 
 
-def run_workflow(workflow_path: Path, settings: dict, logger, continue_on_failure: bool, record: bool, initenv: bool) -> int:
+def run_workflow(workflow_path: Path, settings: dict, logger, continue_on_failure: bool, record: bool, initenv: bool, no_watchers: bool = False) -> int:
     if not workflow_path.exists():
         logger.error("Workflow file not found: %s", workflow_path)
         return 1
@@ -87,6 +88,17 @@ def run_workflow(workflow_path: Path, settings: dict, logger, continue_on_failur
         logger.warning("Workflow has 0 steps; nothing to execute.")
 
     device = connect_device(settings, logger)
+
+    if not no_watchers:
+        dismiss = settings.get("popups", {}).get("dismiss_texts") or []
+        try:
+            ok = adapter.setup_watchers(device, dismiss)
+            if ok:
+                logger.info("Popup watchers registered (%d dismiss texts)", len(dismiss))
+            else:
+                logger.warning("Popup watchers not registered (library API unavailable)")
+        except Exception as exc:
+            logger.warning("Popup watcher setup failed: %s", exc)
 
     if initenv:
         logger.info("Initializing uiautomator2 environment on device...")
@@ -145,6 +157,7 @@ def main() -> int:
     parser.add_argument("--continue", dest="continue_on_failure", action="store_true", help="Continue after a failed step")
     parser.add_argument("--record", action="store_true", help="Indicate recording requested")
     parser.add_argument("--initenv", action="store_true", help="Initialize device environment")
+    parser.add_argument("--no-watchers", action="store_true", help="Disable popup watchers")
     args = parser.parse_args()
 
     logger = setup_logger("workflow_runner", f"workflow_runner_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
@@ -168,6 +181,7 @@ def main() -> int:
         continue_on_failure=args.continue_on_failure,
         record=args.record,
         initenv=args.initenv,
+        no_watchers=args.no_watchers,
     )
 
 

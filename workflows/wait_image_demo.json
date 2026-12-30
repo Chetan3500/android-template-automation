@@ -1,0 +1,8 @@
+{
+  "name": "wait_image_demo.json",
+  "steps": [
+    { "type": "launch_app", "package": "com.android.settings", "wait_seconds": 2 },
+    { "type": "wait_image", "template": "settings_search_bar.png", "threshold": 0.8, "timeout": 10 },
+    { "type": "screenshot", "filename": "wait_image_demo_result.png" }
+  ]
+}

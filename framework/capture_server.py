@@ -15,11 +15,11 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from framework import library_adapter as adapter
 from framework.executor import (
     PROJECT_ROOT,
     connect_device,
     load_settings,
-    match_template_on_image,
     resolve_template_path,
 )
 from framework.logger import setup_logger
@@ -77,18 +77,13 @@ def save_template(name: str, x: int, y: int, w: int, h: int, settings: dict, log
 
     cropped = img.crop((x, y, x + w, y + h))
     app_dir = PROJECT_ROOT / settings["paths"]["application_templates"]
-    base_dir = PROJECT_ROOT / settings["paths"]["templates"]
     app_dir.mkdir(parents=True, exist_ok=True)
-    base_dir.mkdir(parents=True, exist_ok=True)
-
     app_path = app_dir / safe_name
-    base_path = base_dir / safe_name
     cropped.save(app_path)
-    cropped.save(base_path)
 
-    msg = f"Template saved: {app_path} and {base_path} size={w}x{h}"
+    msg = f"Template saved: {app_path} size={w}x{h}"
     logger.info(msg)
-    return {"ok": True, "message": msg, "paths": [str(app_path), str(base_path)], "name": safe_name}
+    return {"ok": True, "message": msg, "paths": [str(app_path)], "name": safe_name}
 
 
 HTML_PAGE = r'''<!DOCTYPE html>
@@ -446,8 +441,7 @@ class CaptureHandler(BaseHTTPRequestHandler):
                 template_name = payload.get("template")
                 threshold = float(payload.get("threshold", STATE["settings"]["matching"]["threshold"]))
                 tpl_path = resolve_template_path(template_name, STATE["settings"])
-                screen = capture_current_screenshot()
-                match = match_template_on_image(screen, tpl_path, threshold)
+                match = adapter.find_template(STATE["device"], tpl_path, threshold=threshold, timeout=10.0)
                 if match.get("found"):
                     self._send_json({
                         "ok": True,
@@ -479,8 +473,7 @@ class CaptureHandler(BaseHTTPRequestHandler):
                 template_name = payload.get("template")
                 threshold = float(payload.get("threshold", STATE["settings"]["matching"]["threshold"]))
                 tpl_path = resolve_template_path(template_name, STATE["settings"])
-                screen = capture_current_screenshot()
-                match = match_template_on_image(screen, tpl_path, threshold)
+                match = adapter.find_template(STATE["device"], tpl_path, threshold=threshold, timeout=10.0)
                 if not match.get("found"):
                     self._send_json({"ok": False, "clicked": False, "error": match.get("error", "Template not found")})
                     return

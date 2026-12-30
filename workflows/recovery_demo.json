@@ -1,0 +1,11 @@
+{
+  "name": "recovery_demo.json",
+  "steps": [
+    { "type": "back" },
+    { "type": "wait", "seconds": 1 },
+    { "type": "back" },
+    { "type": "wait", "seconds": 1 },
+    { "type": "home" },
+    { "type": "wait", "seconds": 1 }
+  ]
+}
