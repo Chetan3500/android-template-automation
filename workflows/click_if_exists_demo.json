@@ -1,0 +1,9 @@
+{
+  "name": "click_if_exists_demo.json",
+  "steps": [
+    { "type": "launch_app", "package": "com.android.settings", "wait_seconds": 2 },
+    { "type": "click_if_exists", "template": "skip_popup.png", "threshold": 0.8, "timeout": 3 },
+    { "type": "wait", "seconds": 1 },
+    { "type": "screenshot", "filename": "click_if_exists_demo_result.png" }
+  ]
+}
