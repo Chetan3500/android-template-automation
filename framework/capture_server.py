@@ -15,11 +15,11 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from framework import library_adapter as adapter
 from framework.executor import (
     PROJECT_ROOT,
     connect_device,
     load_settings,
-    match_template_on_image,
     resolve_template_path,
 )
 from framework.logger import setup_logger
@@ -441,8 +441,7 @@ class CaptureHandler(BaseHTTPRequestHandler):
                 template_name = payload.get("template")
                 threshold = float(payload.get("threshold", STATE["settings"]["matching"]["threshold"]))
                 tpl_path = resolve_template_path(template_name, STATE["settings"])
-                screen = capture_current_screenshot()
-                match = match_template_on_image(screen, tpl_path, threshold)
+                match = adapter.find_template(STATE["device"], tpl_path, threshold=threshold, timeout=10.0)
                 if match.get("found"):
                     self._send_json({
                         "ok": True,
@@ -474,8 +473,7 @@ class CaptureHandler(BaseHTTPRequestHandler):
                 template_name = payload.get("template")
                 threshold = float(payload.get("threshold", STATE["settings"]["matching"]["threshold"]))
                 tpl_path = resolve_template_path(template_name, STATE["settings"])
-                screen = capture_current_screenshot()
-                match = match_template_on_image(screen, tpl_path, threshold)
+                match = adapter.find_template(STATE["device"], tpl_path, threshold=threshold, timeout=10.0)
                 if not match.get("found"):
                     self._send_json({"ok": False, "clicked": False, "error": match.get("error", "Template not found")})
                     return
