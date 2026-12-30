@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: mg-autotest-project
+Version: 0.2.0
+Summary: Android UI automation project with English template capture and JSON workflow runner
+Requires-Python: >=3.9
+License-File: LICENSE
+Requires-Dist: mg-autotest>=1.1.1
+Requires-Dist: uiautomator2>=2.16.0
+Requires-Dist: opencv-python>=4.8.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: pillow>=10.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Dynamic: license-file

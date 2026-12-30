@@ -1,0 +1,43 @@
+{
+  "name": "scrolling.json",
+  "steps": [
+    {
+      "type": "launch_app",
+      "enabled": true,
+      "package": "com.android.settings",
+      "wait_seconds": 2,
+      "desc": "Open Android Settings"
+    },
+    {
+      "type": "swipe",
+      "enabled": true,
+      "sx": 540,
+      "sy": 1600,
+      "ex": 540,
+      "ey": 400,
+      "duration": 0.3,
+      "desc": "Swipe up to scroll down"
+    },
+    {
+      "type": "wait",
+      "enabled": true,
+      "seconds": 1
+    },
+    {
+      "type": "swipe",
+      "enabled": true,
+      "sx": 540,
+      "sy": 400,
+      "ex": 540,
+      "ey": 1600,
+      "duration": 0.3,
+      "desc": "Swipe down to scroll up"
+    },
+    {
+      "type": "screenshot",
+      "enabled": true,
+      "filename": "after_scrolling.png",
+      "desc": "Capture final screen"
+    }
+  ]
+}

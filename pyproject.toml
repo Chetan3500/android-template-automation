@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mg-autotest-project"
+version = "0.2.0"
+description = "Android UI automation project with English template capture and JSON workflow runner"
+requires-python = ">=3.9"
+dependencies = [
+    "mg-autotest>=1.1.1",
+    "uiautomator2>=2.16.0",
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+mg-en-runner  = "framework.runner:main"
+mg-en-capture = "framework.capture_server:main"
+mg-en-device  = "framework.cli:check_device"
+mg-en-shot    = "framework.cli:capture_screenshot"
+mg-en-check   = "framework.cli:check_environment"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["framework*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["."]
+addopts = "-v --tb=short -s"

@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated results — keep placeholders and sample reports
+results/screenshots/*
+results/recordings/*
+results/logs/*
+!results/screenshots/.gitkeep
+!results/recordings/.gitkeep
+!results/logs/.gitkeep
+!results/logs/sample-report-*.md
+
+# Generated templates — device-specific, re-capture locally
+templates/*.png
+templates/common/*
+templates/application/*
+!templates/common/.gitkeep
+!templates/application/.gitkeep
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~

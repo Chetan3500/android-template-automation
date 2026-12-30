@@ -1,0 +1,34 @@
+{
+  "name": "basic_navigation.json",
+  "steps": [
+    {
+      "type": "wait",
+      "enabled": true,
+      "seconds": 2,
+      "desc": "Wait for device to settle"
+    },
+    {
+      "type": "launch_app",
+      "enabled": true,
+      "package": "com.android.settings",
+      "wait_seconds": 2,
+      "desc": "Open Android Settings"
+    },
+    {
+      "type": "back",
+      "enabled": true,
+      "desc": "Press back to test navigation"
+    },
+    {
+      "type": "wait",
+      "enabled": true,
+      "seconds": 1
+    },
+    {
+      "type": "screenshot",
+      "enabled": true,
+      "filename": "basic_navigation_final.png",
+      "desc": "Capture final screen"
+    }
+  ]
+}

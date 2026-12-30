@@ -1,0 +1,25 @@
+{
+  "name": "launch_app.json",
+  "steps": [
+    {
+      "type": "launch_app",
+      "enabled": true,
+      "package": "com.android.settings",
+      "stop_first": true,
+      "wait_seconds": 2,
+      "desc": "Launch Android Settings as generic demo application"
+    },
+    {
+      "type": "wait",
+      "enabled": true,
+      "seconds": 1,
+      "desc": "Wait for app UI to render"
+    },
+    {
+      "type": "screenshot",
+      "enabled": true,
+      "filename": "after_launch_app.png",
+      "desc": "Capture screenshot after app launch"
+    }
+  ]
+}

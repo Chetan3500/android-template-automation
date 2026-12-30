@@ -1,0 +1,22 @@
+{
+  "name": "home_verify.json",
+  "steps": [
+    {
+      "type": "home",
+      "enabled": true,
+      "desc": "Navigate to Android home screen"
+    },
+    {
+      "type": "wait",
+      "enabled": true,
+      "seconds": 1,
+      "desc": "Wait for launcher to settle"
+    },
+    {
+      "type": "screenshot",
+      "enabled": true,
+      "filename": "home_screen.png",
+      "desc": "Capture home screen for verification"
+    }
+  ]
+}

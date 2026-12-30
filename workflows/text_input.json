@@ -1,0 +1,39 @@
+{
+  "name": "text_input.json",
+  "steps": [
+    {
+      "type": "launch_app",
+      "enabled": true,
+      "package": "com.android.settings",
+      "wait_seconds": 2,
+      "desc": "Open Android Settings before interacting with UI"
+    },
+    {
+      "type": "click",
+      "enabled": true,
+      "template": "search_field.png",
+      "threshold": 0.8,
+      "timeout": 10,
+      "offsetX": 0,
+      "offsetY": 0,
+      "desc": "Click search field using image template"
+    },
+    {
+      "type": "text",
+      "enabled": true,
+      "text": "mg-autotest demo",
+      "desc": "Enter search keyword"
+    },
+    {
+      "type": "wait",
+      "enabled": true,
+      "seconds": 1
+    },
+    {
+      "type": "screenshot",
+      "enabled": true,
+      "filename": "after_text_input.png",
+      "desc": "Capture screen after text entry"
+    }
+  ]
+}

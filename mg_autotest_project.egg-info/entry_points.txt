@@ -1,0 +1,6 @@
+[console_scripts]
+mg-en-capture = framework.capture_server:main
+mg-en-check = framework.cli:check_environment
+mg-en-device = framework.cli:check_device
+mg-en-runner = framework.runner:main
+mg-en-shot = framework.cli:capture_screenshot
