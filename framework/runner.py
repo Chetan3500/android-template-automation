@@ -12,6 +12,7 @@ from framework.executor import (
     load_settings,
 )
 from framework.logger import setup_logger
+from framework.recovery import should_recover, run_recovery
 
 
 def list_workflows(workflows_dir: Path, logger) -> int:
@@ -119,6 +120,18 @@ def run_workflow(workflow_path: Path, settings: dict, logger, continue_on_failur
     for idx, step in enumerate(steps, start=1):
         logger.info("--- Step %d/%d ---", idx, len(steps))
         res = execute_step(device, step, settings, logger, screenshot_dir, recording_dir)
+
+        if res["status"] == "FAILED" and should_recover(step, res, settings):
+            logger.info("Attempting recovery workflow after failed step type=%s", step.get("type"))
+            recovered = run_recovery(device, settings, logger, execute_step, screenshot_dir, recording_dir)
+            if recovered:
+                logger.info("Recovery verified; retrying failed step once")
+                res = execute_step(device, step, settings, logger, screenshot_dir, recording_dir)
+                if res["status"] == "PASSED":
+                    res["message"] += " (after recovery)"
+            else:
+                logger.warning("Recovery did not verify expected state")
+
         step_results.append(res)
         if res["status"] == "FAILED":
             failed += 1

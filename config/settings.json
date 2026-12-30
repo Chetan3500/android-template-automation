@@ -22,6 +22,21 @@
     "retry_interval": 0.5
   },
   "popups": {
-    "dismiss_texts": ["Allow", "While using the app", "OK", "Got it", "Close", "Skip", "Accept", "Continue"]
+    "dismiss_texts": [
+      "Allow",
+      "While using the app",
+      "OK",
+      "Got it",
+      "Close",
+      "Skip",
+      "Accept",
+      "Continue"
+    ]
+  },
+  "recovery": {
+    "enabled": false,
+    "workflow": "workflows/recovery_demo.json",
+    "expect_image": null,
+    "comment": "Set enabled=true to activate recovery workflow orchestration"
   }
 }
